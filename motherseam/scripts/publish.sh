@@ -6,7 +6,7 @@
 # This workspace holds other games and a history made with another identity, so it is never pushed.
 # Instead the committed game (motherseam/ + shared/engine) is copied over a fresh clone of the public
 # repo and committed there with the personal account and its no-reply address. The playable page,
-# https://nosrednub.github.io/motherseam/, is then rebuilt from the same commit (branch gh-pages).
+# https://nosrednub.com/motherseam/, is then rebuilt from the same commit (branch gh-pages).
 set -euo pipefail
 
 OWNER=nosrednub
@@ -74,4 +74,4 @@ pgit init -q -b gh-pages
 pgit add -A
 pgit commit -q -m "Playable build of $SRC"
 pgit push -q --force "https://github.com/$REPO.git" gh-pages
-echo "Playable at https://$OWNER.github.io/${REPO#*/}/ (live in a minute or so)"
+echo "Playable at https://nosrednub.com/motherseam/ (live in a minute or so)"
