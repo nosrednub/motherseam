@@ -1,0 +1,21 @@
+{
+  "name": "motherseam",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "snapshot": "vite build && vite preview --port 4173 --strictPort",
+    "build:artifact": "tsc -p . && vite build --config vite.artifact.config.ts --mode artifact"
+  },
+  "dependencies": {
+    "@games/engine": "*"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.5"
+  }
+}

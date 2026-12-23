@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Motherseam</title>
+    <meta name="claude:search" content="A playable pixel-art digging puzzle-platformer. Run, climb, dig holes, trap the stone-masked Wardens, collect all the gold and reach the exit. Has a campaign across jungle, water, fire and ice worlds, an isometric adventure, quick play and a level editor. A retro arcade game in the spirit of Lode Runner." />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <style>
+      /* One deliberate look: a dark arcade screen, the same in either theme. The game draws itself on the canvas. */
+      :root {
+        --lr-bg: #05050c;
+        --lr-panel: #14142a;
+        --lr-text: #fff4c0;
+        --lr-title: #ffe080;
+        --lr-edge: #d8b040;
+        color-scheme: dark;
+      }
+      html, body { height: 100%; margin: 0; background: var(--lr-bg); color: var(--lr-text); overflow: hidden; }
+      #frame { height: 100%; box-sizing: border-box; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; }
+      #app { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+      canvas { cursor: default; max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="frame"><div id="app"></div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

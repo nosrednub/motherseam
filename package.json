@@ -1,0 +1,19 @@
+{
+  "name": "motherseam-workspace",
+  "private": true,
+  "workspaces": [
+    "shared/*",
+    "motherseam"
+  ],
+  "scripts": {
+    "motherseam": "npm run dev -w motherseam",
+    "build:motherseam": "npm run build -w motherseam",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "motherseam:snapshot": "npm run snapshot -w motherseam"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}
