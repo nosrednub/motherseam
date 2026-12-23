@@ -2,7 +2,9 @@
 
 A digging puzzle-platformer for the browser. Run, climb, dig holes in the floor, trap the Wardens, take every piece of gold and get out.
 
-![The Motherseam title screen](motherseam/docs/screens/title.png)
+**[▶ Play it in your browser](https://nosrednub.github.io/motherseam/)** (needs a keyboard)
+
+[![The Motherseam title screen](motherseam/docs/screens/title.png)](https://nosrednub.github.io/motherseam/)
 
 The Motherseam was a vein of living gold that held the four elements together. The Wardens, stone-masked guardians, broke it into four cores, and now they guard the pieces.
 
@@ -26,7 +28,7 @@ The Motherseam was a vein of living gold that held the four elements together. T
 
 Red lanterns hunt you. Blue coats walk a set path. Purple coats wander. All of them fall into holes, carry off gold, and make good stepping stones.
 
-## Run it
+## Run it yourself
 
 You need [Node.js](https://nodejs.org).
 

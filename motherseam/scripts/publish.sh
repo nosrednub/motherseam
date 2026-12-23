@@ -5,7 +5,8 @@
 #
 # This workspace holds other games and a history made with another identity, so it is never pushed.
 # Instead the committed game (motherseam/ + shared/engine) is copied over a fresh clone of the public
-# repo and committed there with the personal account and its no-reply address.
+# repo and committed there with the personal account and its no-reply address. The playable page,
+# https://nosrednub.github.io/motherseam/, is then rebuilt from the same commit (branch gh-pages).
 set -euo pipefail
 
 OWNER=nosrednub
@@ -53,7 +54,24 @@ if grep -rIlE --exclude-dir=.git "@${DOMAIN:-none}|$HOME" .; then
 fi
 
 pgit add -A
-if pgit diff --cached --quiet; then echo "Already up to date."; exit 0; fi
-pgit commit -q -m "$MSG" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
-pgit push -q origin main
-echo "Published $(git rev-parse --short HEAD) to https://github.com/$REPO"
+if pgit diff --cached --quiet; then
+  echo "Code already up to date."
+else
+  pgit commit -q -m "$MSG" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+  pgit push -q origin main
+  echo "Published $(git rev-parse --short HEAD) to https://github.com/$REPO"
+fi
+
+# the playable page: the whole game in one file, on a branch that only ever holds the latest build
+npm ci --silent --no-audit --no-fund
+npm run build:artifact -w motherseam --silent > /dev/null
+mkdir "$TMP/page"
+cp motherseam/dist-artifact/motherseam.html "$TMP/page/index.html"
+touch "$TMP/page/.nojekyll"
+SRC="$(git rev-parse --short HEAD)"
+cd "$TMP/page"
+pgit init -q -b gh-pages
+pgit add -A
+pgit commit -q -m "Playable build of $SRC"
+pgit push -q --force "https://github.com/$REPO.git" gh-pages
+echo "Playable at https://$OWNER.github.io/${REPO#*/}/ (live in a minute or so)"
